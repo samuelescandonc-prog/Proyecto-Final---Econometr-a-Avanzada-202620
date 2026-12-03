@@ -1,0 +1,316 @@
+Corrida completa: 2026-11-30 22:21:12 | R 4 6.1 
+
+########## 03_Scripts/01_inventario.R ##########
+== 1. Inventario de 01_Datos/01_Crudos ==
+IFLS1  Community Data               53 .dta |   53 archivos
+IFLS1  Documentation                 0 .dta |   85 archivos
+IFLS1  Household Data              109 .dta |  109 archivos
+IFLS2  Community Data               69 .dta |   69 archivos
+IFLS2  Documentation                 0 .dta |   64 archivos
+IFLS2  Household Data              128 .dta |  128 archivos
+IFLS3  Community Data               91 .dta |   91 archivos
+IFLS3  Community Documentation       0 .dta |   23 archivos
+IFLS3  Household Data              139 .dta |  139 archivos
+IFLS3  Household Documentation       0 .dta |   32 archivos
+IFLS4  Community Data              119 .dta |  119 archivos
+IFLS4  Community Documentation       0 .dta |   47 archivos
+IFLS4  Household Data              171 .dta |  171 archivos
+IFLS4  Household Documentation       0 .dta |   45 archivos
+IFLS5  Community Data              150 .dta |  150 archivos
+IFLS5  Documentation                 5 .dta |  163 archivos
+IFLS5  Household Data              152 .dta |  152 archivos
+Otros en 01_Datos:  
+
+== 2. Recursos/ ==
+semana-4-clust-boot.R         292 líneas
+semana-6.R                    142 líneas
+semana 5 - RCT - Copy.R       255 líneas
+semana10 - Copy.R             140 líneas
+semana11 - Copy (1).R         252 líneas
+semana2_R.R                    95 líneas
+semana7 - Copy.R              407 líneas
+semana9do - Copy.do           260 líneas
+
+== 3. Módulos y variables previstos ==
+IFLS3/ptrack     69 vars | previstas: pidlink, hhid97, pid97, hhid93, pid93, member93, member97, member00, age_93, age_97, sex, bth_day, bthmonth, bth_year, pw00usxa, pwt00la
+IFLS3/htrack     63 vars | previstas: hhid00, hhid97, hhid93, commid93, commid97, commid00, result97, result00
+IFLS3/bus2_1     36 vars | previstas: hhid00, pid00, pidlink, us04, us04x, us05, us17bmtb
+IFLS3/bus1_1     39 vars | previstas: hhid00, pid00, pidlink, us02day, us02mth, us02yr, us17day (FALTA), us17mth (FALTA), us17yr (FALTA)
+IFLS2/bus_1      43 vars | previstas: hhid97, pid97, pidlink, us04, us04x, us05, us17day, us17mth, us17yr
+IFLS2/bk_ar1     46 vars | previstas: hhid97, pid97, pidlink, ar01a, ar02b, ar07, ar10, ar11, ar16
+IFLS2/bk_sc      15 vars | previstas: hhid97, sc01, sc02, sc03, sc05, mover97
+IFLS2/bk_cov     42 vars | previstas: hhid97, ivwmth1, ivwyr1
+IFLS2/b1_ks1      7 vars | previstas: hhid97, ks1type, ks02, ks03
+IFLS2/b1_ks2      5 vars | previstas: hhid97, ks2type, ks06
+IFLS2/b1_ks3      7 vars | previstas: hhid97, ks3type, ks08, ks09 (FALTA)
+IFLS2/b2_kr      27 vars | previstas: hhid97, kr03, kr13, kr20
+IFLS1/bukcca2    35 vars | previstas: hhid93, pid93, pidlink, person, ca09day, ca09mth, ca09yr, ca10, ca11
+IFLS1/bukksc1    55 vars | previstas: hhid93, commid93, sc01, sc02, sc05
+IFLS2/pos_h      10 vars | previstas: fcode, htype, h01, h01x, h02
+IFLS2/pos       108 vars | previstas: fcode, commid97 (FALTA)
+IFLS2/bk2_hpj    14 vars | previstas: commid97, hpj1type, hpj3type, hpj5, hpj6, hpj7, hpj8
+IFLS2/bk2       219 vars | previstas: commid97
+IFLS2/bk1       277 vars | previstas: commid97
+IFLS2/bk1_e2      9 vars | previstas: commid97, e2type
+IFLS3/pos_h      10 vars | previstas: fcode (FALTA), commid00, htype, h01, h01x, h02
+IFLS3/bk2_hpj    28 vars | previstas: commid00, hpj1type (FALTA), hpj3type, hpj5, hpj13, hpj21
+IFLS3/bk2       213 vars | previstas: commid00
+
+########## 03_Scripts/02_precios.R ##########
+Reportes válidos:
+      
+anio   mercado kg posyandu kg posyandu litro
+  1997        633        1273            406
+  2000        685        1315            488
+
+Factor litro/kg = 0.8333 (n = 142 comunidades-año; 1997: 0.8297; 2000: 0.8500)
+
+-- Construcciones del precio (dosis sin winsorizar; cambios de composición 1997→2000 de los reportes usados) --
+                cons comunidades   mediana         p1      p99     max
+     i_mediana_todos         298 0.7000000 0.19847887 1.527614 3.12500
+ ii_por_fuente_comun         298 0.7129987 0.01794282 1.608214 3.12500
+   iii_calidad_media         296 0.7000000 0.07195745 1.563787 1.77381
+ cambia_n_reportes cambia_fuentes cambia_sh_litro_10pp
+               185             67                   91
+               150              0                   71
+               163             66                   93
+ cambia_sh_calidad_media_10pp cambia_composicion
+                           77                140
+                           50                109
+                            0                105
+
+-- Correlaciones entre construcciones (pares de comunidades comunes) --
+                cons i_mediana_todos ii_por_fuente_comun iii_calidad_media
+     i_mediana_todos           1.000               0.944             0.901
+ ii_por_fuente_comun           0.944               1.000             0.854
+   iii_calidad_media           0.901               0.854             1.000
+
+Construcción principal según el criterio: iii_calidad_media 
+
+-- Reglas de unidades (construcción principal) --
+        regla comunidades mediana cor_con_principal
+      solo_kg         243     0.7          0.961853
+ kg_mas_litro         296     0.7          1.000000
+
+Comunidades con precio de 1997 levantado en 1998: libro 2 = 27; posyandu = 36; cualquiera = 38; libro 2 dentro de cualquiera: TRUE
+
+-- Dosis principal (por comunidad) --
+ comunidades p1997_mediana p2000_mediana dosis_media  dosis_de dosis_p10
+         296          1200          2100   0.7537243 0.3166004  0.385641
+ dosis_mediana dosis_p90   corte_p1 corte_p99 max_cruda r2_provincia
+           0.7       1.2 0.07195745  1.563787   1.77381      0.12452
+ con_precio98 con_precio98_lib2
+           34                23
+
+########## 03_Scripts/03_haz.R ##########
+Cohorte 1997 (0-5): 3851 | cohorte 1993 (0-5): 4268 | en ambas: 1273
+Ola 1993: 3250 mediciones válidas de talla, 0 pidlink repetidos
+Ola 1997: 5618 mediciones válidas de talla, 0 pidlink repetidos
+Ola 2000: 6070 mediciones válidas de talla, 0 pidlink repetidos
+
+Fuente de la fecha de nacimiento:
+
+modulo1993 modulo1997    ninguna ptrack2000 
+        82         65         65       6634 
+Con ptrack y módulo 1997: 5144, de ellos > 3 meses de diferencia: 488 | con ptrack y módulo 2000: 6166, > 3 meses: 297 | marcados como inconsistentes: 642
+Regla: se usa la fecha del ptrack (una sola fuente para las tres olas); los inconsistentes se marcan (fecha_inconsistente) para una robustez que los excluye.
+
+-- HAZ por ola (niños de las dos cohortes con talla y edad) --
+  ola mediciones sin_haz fuera_6 haz_valido anthroplus haz_media   haz_de
+ 1993       3217       1      99       3117        551 -1.689968 1.607627
+ 1997       5611       0      69       5542       2988 -1.773667 1.393477
+ 2000       6070       0      20       6050       4937 -1.764583 1.115990
+ medidos_1998
+            0
+          445
+            0
+
+-- Niños con HAZ válido en las dos olas: cruce del corte de 60 meses --
+                  tramo    n cruzan ambos_lt60 ambos_ge60
+ cohorte_1997_1997a2000 2880   1410        900        570
+ cohorte_1993_1993a1997 2616   1762        375        479
+
+Salto del HAZ en 60 meses (54-66 m, n = 1699): 0.149 (EE 0.120, p = 0.215)
+
+-- HAZ medio por mes de edad (54-65; última fila del csv = salto estimado) --
+ mes   n haz_media         ee
+  54 131 -1.688015 0.11872841
+  55 141 -2.152340 0.08695750
+  56 127 -1.751417 0.10499902
+  57 130 -1.882615 0.09848104
+  58 122 -1.803934 0.12184279
+  59 133 -1.811128 0.09491189
+  60 148 -1.692027 0.09860448
+  61 172 -1.659070 0.09438680
+  62 146 -1.793767 0.09330038
+  63 162 -1.855802 0.10173613
+  64 154 -1.837662 0.09982966
+  65 133 -1.879398 0.12514238
+
+########## 03_Scripts/04_x1997.R ##########
+Línea South Sumatra rural = 37,911 | en el PDF (p. 23): South Sumatra 24,587 23,083 40,381 37,911 84,141 78,994 | coincide: TRUE
+Línea West Sumatra rural = 32,811 | en el PDF (p. 23): West Sumatra 24,949 22,567 36,275 32,811 87,377 79,035 | coincide: TRUE
+Línea West Nusa Tenggara urbano = 38,909 | en el PDF (p. 23): West Nusa Tenggara 26,286 27,072 38,909 40,072 85,282 87,832 | coincide: TRUE
+Niños: 3851 | con madre en el hogar y educación válida: 3702
+Hogares con gasto: 7587 | gasto per cápita mediano: Rp 81711/mes
+Comunidades en bk1: 313 | con sequía en 1997: 16 | con incendio en 1997: 22 | con alguno: 35
+Niños con comunidad IFLS en 1997: 3369 | pobres (entre los que tienen gasto): 23.3 % | comprador neto: 69.9 %
+
+########## 03_Scripts/05_muestra.R ##########
+Comunidades con algún hogar entrevistado en 1998: 96
+
+-- Flujo de la muestra principal --
+                                           paso ninos comunidades perdidos
+         1. Miembro del hogar en 1997, 0-5 años  3851         312       NA
+         2. Hogar en una comunidad IFLS en 1997  3369         312      482
+ 3. Comunidad con precio en 1997 y 2000 (dosis)  3162         296      207
+                        4. Talla y edad en 1997  2699         294      463
+             5. HAZ válido en 1997 (|HAZ| <= 6)  2645         294       54
+                        6. Talla y edad en 2000  2481         293      164
+      7. HAZ válido en 2000 (muestra principal)  2472         293        9
+                                               motivo_perdida
+                                                            —
+ hogar fuera de las comunidades IFLS (sin precio comunitario)
+                     comunidad sin precio válido en algún año
+    sin evaluación de talla en 1997 o sin fecha de nacimiento
+                                      HAZ fuera de ±6 en 1997
+     no medido en 2000 (salió del hogar, murió o no se midió)
+                                      HAZ fuera de ±6 en 2000
+
+-- Controles de 1997: % imputado en la muestra principal --
+            control pct_imputado supera_20pct
+           edad_m97   0.00000000        FALSE
+              mujer   0.00000000        FALSE
+          tam_hogar   0.04045307        FALSE
+             urbano   0.00000000        FALSE
+ madre_mas_primaria   3.84304207        FALSE
+             ln_gpc   0.08090615        FALSE
+              pobre   0.08090615        FALSE
+     comprador_neto   0.08090615        FALSE
+    productor_arroz   0.08090615        FALSE
+       electricidad   0.08090615        FALSE
+       agua_tuberia   1.01132686        FALSE
+        via_asfalto   0.00000000        FALSE
+   electricidad_com   0.00000000        FALSE
+   agua_tuberia_com   0.00000000        FALSE
+
+Anticipación (muestra principal): niños medidos en 1998 = 67; en comunidades con precio de 1997 levantado en 1998 = 200 niños / 34 comunidades (libro 2: 144 / 23); comunidades con algún hogar en 1998 = 658 niños / 88 comunidades
+Prueba principal de anticipación (sin las comunidades con precio de 1998 ni los niños medidos en 1998): 2225 niños, 258 comunidades
+Fechas de nacimiento inconsistentes (> 3 meses) en la muestra principal: 207 | |ΔHAZ| > 3: 109 (4.4 %)
+
+-- Descriptivas de la muestra principal --
+                          variable    n       media        de        p10
+ dosis (comunidades de la muestra)  293  0.75345317 0.3173959  0.3850256
+                     dosis (niños) 2472  0.73594058 0.3093772  0.4000000
+                              dhaz 2472  0.02940534 1.3150123 -1.4390000
+                             haz97 2472 -1.76557039 1.5212669 -3.5000000
+                             haz00 2472 -1.73616505 1.0754612 -3.0300000
+    mediana    p90
+  0.7000000  1.200
+  0.6666667  1.200
+  0.1100000  1.200
+ -1.8600000  0.080
+ -1.8000000 -0.421
+
+-- ΔHAZ por tercil de la dosis (niños; descriptivo, sin controles) --
+ tercil_dosis ninos dosis_media  dhaz_media pct_dhaz_mayor_3
+            1   824   0.4341322  0.10496359         3.640777
+            2   824   0.6798650  0.04138350         4.247573
+            3   824   1.0938246 -0.05813107         5.339806
+
+-- Flujo de la cohorte placebo --
+                                   paso ninos comunidades_1997 perdidos
+ 1. Miembro del hogar en 1993, 0-5 años  4268              310       NA
+                  2. HAZ válido en 1993  3117              302     1151
+                  3. HAZ válido en 1997  2616              300      501
+    4. Comunidad IFLS en 1997 con dosis  2296              285      320
+Placebo: 2296 niños en 285 comunidades de 1997; con dosis de su comunidad de 1993: 2290; misma comunidad en 1993 y 1997: 2284; también en la muestra principal: 684
+ΔHAZ 1993→1997 en la placebo: media -0.052 (DE 1.444)
+
+########## 03_Scripts/06_principal.R ##########
+Muestra: 2472 niños, 293 comunidades (conglomerados >= 30: TRUE), 13 provincias
+The variables 'falta_pobreTRUE', 'falta_comprador_netoTRUE' and
+'falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+The variables 'falta_pobreTRUE', 'falta_comprador_netoTRUE' and
+'falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+The variables 'falta_pobreTRUE', 'falta_comprador_netoTRUE' and
+'falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+
+-- Escalera de especificaciones (β por +100 % de alza) --
+                     modelo       beta        ee     ic_inf      ic_sup
+             (1) solo dosis -0.2523131 0.1194391 -0.4873838 -0.01724247
+       (2) + controles 1997 -0.2456126 0.1179558 -0.4777640 -0.01346127
+      (3) + EF de provincia -0.3213184 0.1161033 -0.5498238 -0.09281300
+ (4) + ln P1997 (principal) -0.3203617 0.1425399 -0.6008975 -0.03982595
+           p    n comunidades
+ 0.035493784 2472         293
+ 0.038190754 2472         293
+ 0.006009201 2472         293
+ 0.025353009 2472         293
+Cambio de β al agregar EF de provincia: (2) -0.246 -> (3) -0.321 (diferencia -0.076)
+
+-- Magnitud de la columna (4) (aproximación: β × DE media de la talla de referencia OMS en 2000) --
+                    medida      valor
+       beta_HAZ_por_100pct -0.3203617
+        beta_cm_por_100pct -1.6141999
+  DE_ref_OMS_cm_2000_media  5.0386793
+  efecto_dosis_mediana_HAZ -0.2135745
+   efecto_dosis_mediana_cm -1.0761333
+  efecto_p90_menos_p10_HAZ -0.2562894
+   efecto_p90_menos_p10_cm -1.2913599
+        beta_sobre_DE_dhaz -0.2436188
+ beta_sobre_HAZ_medio_1997  0.1814494
+                 dosis_p10  0.4000000
+             dosis_mediana  0.6666667
+                 dosis_p90  1.2000000
+The variables 'falta_pobreTRUE', 'falta_comprador_netoTRUE' and
+'falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+The variables 'post:falta_pobreTRUE', 'post:falta_comprador_netoTRUE' and
+'post:falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+The variables 'post:falta_pobreTRUE', 'post:falta_comprador_netoTRUE' and
+'post:falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+
+-- Equivalencia diferencias/panel --
+                              modelo       beta        ee     ic_inf
+ diferencias, corrección por defecto -0.3203617 0.1425399 -0.6008975
+       panel, corrección por defecto -0.3203617 0.1422483 -0.6003236
+     diferencias, ssc(K.adj = FALSE) -0.3203617 0.1415849 -0.5990179
+           panel, ssc(K.adj = FALSE) -0.3203617 0.1415849 -0.5990179
+      ic_sup          p    n comunidades
+ -0.03982595 0.02535301 2472         293
+ -0.04039979 0.02505686 4944         293
+ -0.04170551 0.02438977 2472         293
+ -0.04170551 0.02438977 4944         293
+β idéntico (|dif| = 3.16e-15). Con la misma corrección, |dif EE| = 3.89e-16. Con la corrección por defecto los EE difieren (0.1425 vs 0.1422) porque el ajuste (n-1)/(n-K) cuenta K distinto: el panel tiene 2n observaciones y absorbe los EF de niño.
+The variables 'post:falta_pobreTRUE', 'post:falta_comprador_netoTRUE' and
+'post:falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+
+-- Benchmarks frente a la principal --
+                                                modelo        beta         ee
+      (a) ingenuo: HAZ 2000, tercio alto - tercio bajo  0.04555962 0.08413839
+ (a) escalado por la diferencia de dosis entre tercios  0.06622874 0.12230961
+          (b) panel EF niño + año, sin provincia × año -0.22016897 0.13348176
+                            (4) + ln P1997 (principal) -0.32036171 0.14253987
+     ic_inf      ic_sup          p    n comunidades
+ -0.1203838  0.21150303 0.58879507 1608         195
+         NA          NA         NA 1608         195
+ -0.4828773  0.04253935 0.10013468 4944         293
+ -0.6008975 -0.03982595 0.02535301 2472         293
+Diferencia de dosis media entre el tercio alto y el bajo: 0.688. El benchmark (b) equivale a la columna (2) más ln P1997, sin efectos fijos de provincia: es el diseño típico de la literatura y el contraste directo con la principal.
+The variables 'falta_pobreTRUE', 'falta_comprador_netoTRUE' and
+'falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+Diagnóstico, dosis i_mediana_todos: β = -0.322 (EE 0.149, p = 0.032), n = 2472
+The variables 'falta_pobreTRUE', 'falta_comprador_netoTRUE' and
+'falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+Diagnóstico, dosis ii_por_fuente_comun: β = -0.381 (EE 0.153, p = 0.013), n = 2472
+
+Fin: 2026-11-30 22:21:26 

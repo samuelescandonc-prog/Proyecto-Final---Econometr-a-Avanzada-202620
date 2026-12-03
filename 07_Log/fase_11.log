@@ -1,0 +1,799 @@
+Corrida completa: 2026-12-02 09:26:20 | R 4 6.1 
+
+########## 03_Scripts/01_inventario.R ##########
+== 1. Inventario de 01_Datos/01_Crudos ==
+IFLS1  Community Data               53 .dta |   53 archivos
+IFLS1  Documentation                 0 .dta |   85 archivos
+IFLS1  Household Data              109 .dta |  109 archivos
+IFLS2  Community Data               69 .dta |   69 archivos
+IFLS2  Documentation                 0 .dta |   64 archivos
+IFLS2  Household Data              128 .dta |  128 archivos
+IFLS3  Community Data               91 .dta |   91 archivos
+IFLS3  Community Documentation       0 .dta |   23 archivos
+IFLS3  Household Data              139 .dta |  139 archivos
+IFLS3  Household Documentation       0 .dta |   32 archivos
+IFLS4  Community Data              119 .dta |  119 archivos
+IFLS4  Community Documentation       0 .dta |   47 archivos
+IFLS4  Household Data              171 .dta |  171 archivos
+IFLS4  Household Documentation       0 .dta |   45 archivos
+IFLS5  Community Data              150 .dta |  150 archivos
+IFLS5  Documentation                 5 .dta |  163 archivos
+IFLS5  Household Data              152 .dta |  152 archivos
+Otros en 01_Datos: IFLS Data Registration.pdf 
+
+== 2. Recursos/ ==
+semana-4-clust-boot.R         292 líneas
+semana-6.R                    142 líneas
+semana 5 - RCT - Copy.R       255 líneas
+semana10 - Copy.R             140 líneas
+semana11 - Copy (1).R         252 líneas
+semana2_R.R                    95 líneas
+semana7 - Copy.R              407 líneas
+semana9do - Copy.do           260 líneas
+
+== 3. Módulos y variables previstos ==
+IFLS3/ptrack     69 vars | previstas: pidlink, hhid97, pid97, hhid93, pid93, member93, member97, member00, age_93, age_97, sex, bth_day, bthmonth, bth_year, pw00usxa, pwt00la
+IFLS3/htrack     63 vars | previstas: hhid00, hhid97, hhid93, commid93, commid97, commid00, result97, result00
+IFLS3/bus2_1     36 vars | previstas: hhid00, pid00, pidlink, us04, us04x, us05, us17bmtb
+IFLS3/bus1_1     39 vars | previstas: hhid00, pid00, pidlink, us02day, us02mth, us02yr, us17day (FALTA), us17mth (FALTA), us17yr (FALTA)
+IFLS2/bus_1      43 vars | previstas: hhid97, pid97, pidlink, us04, us04x, us05, us17day, us17mth, us17yr
+IFLS2/bk_ar1     46 vars | previstas: hhid97, pid97, pidlink, ar01a, ar02b, ar07, ar10, ar11, ar16
+IFLS2/bk_sc      15 vars | previstas: hhid97, sc01, sc02, sc03, sc05, mover97
+IFLS2/bk_cov     42 vars | previstas: hhid97, ivwmth1, ivwyr1
+IFLS2/b1_ks1      7 vars | previstas: hhid97, ks1type, ks02, ks03
+IFLS2/b1_ks2      5 vars | previstas: hhid97, ks2type, ks06
+IFLS2/b1_ks3      7 vars | previstas: hhid97, ks3type, ks08, ks09 (FALTA)
+IFLS2/b2_kr      27 vars | previstas: hhid97, kr03, kr13, kr20
+IFLS1/bukcca2    35 vars | previstas: hhid93, pid93, pidlink, person, ca09day, ca09mth, ca09yr, ca10, ca11
+IFLS1/bukksc1    55 vars | previstas: hhid93, commid93, sc01, sc02, sc05
+IFLS2/pos_h      10 vars | previstas: fcode, htype, h01, h01x, h02
+IFLS2/pos       108 vars | previstas: fcode, commid97 (FALTA)
+IFLS2/bk2_hpj    14 vars | previstas: commid97, hpj1type, hpj3type, hpj5, hpj6, hpj7, hpj8
+IFLS2/bk2       219 vars | previstas: commid97
+IFLS2/bk1       277 vars | previstas: commid97
+IFLS2/bk1_e2      9 vars | previstas: commid97, e2type
+IFLS3/pos_h      10 vars | previstas: fcode (FALTA), commid00, htype, h01, h01x, h02
+IFLS3/bk2_hpj    28 vars | previstas: commid00, hpj1type (FALTA), hpj3type, hpj5, hpj13, hpj21
+IFLS3/bk2       213 vars | previstas: commid00
+
+########## 03_Scripts/02_precios.R ##########
+Reportes válidos:
+      
+anio   mercado kg posyandu kg posyandu litro
+  1997        633        1273            406
+  2000        685        1315            488
+
+Factor litro/kg = 0.8333 (n = 142 comunidades-año; 1997: 0.8297; 2000: 0.8500)
+
+-- Construcciones del precio (dosis sin winsorizar; cambios de composición 1997→2000 de los reportes usados) --
+                cons comunidades   mediana         p1      p99     max
+     i_mediana_todos         298 0.7000000 0.19847887 1.527614 3.12500
+ ii_por_fuente_comun         298 0.7129987 0.01794282 1.608214 3.12500
+   iii_calidad_media         296 0.7000000 0.07195745 1.563787 1.77381
+ cambia_n_reportes cambia_fuentes cambia_sh_litro_10pp
+               185             67                   91
+               150              0                   71
+               163             66                   93
+ cambia_sh_calidad_media_10pp cambia_composicion
+                           77                140
+                           50                109
+                            0                105
+
+-- Correlaciones entre construcciones (pares de comunidades comunes) --
+                cons i_mediana_todos ii_por_fuente_comun iii_calidad_media
+     i_mediana_todos           1.000               0.944             0.901
+ ii_por_fuente_comun           0.944               1.000             0.854
+   iii_calidad_media           0.901               0.854             1.000
+
+Construcción principal según el criterio: iii_calidad_media 
+
+-- Reglas de unidades (construcción principal) --
+        regla comunidades mediana cor_con_principal
+      solo_kg         243     0.7          0.961853
+ kg_mas_litro         296     0.7          1.000000
+
+Comunidades con precio de 1997 levantado en 1998: libro 2 = 27; posyandu = 36; cualquiera = 38; libro 2 dentro de cualquiera: TRUE
+
+-- Dosis principal (por comunidad) --
+ comunidades p1997_mediana p2000_mediana dosis_media  dosis_de dosis_p10
+         296          1200          2100   0.7537243 0.3166004  0.385641
+ dosis_mediana dosis_p90   corte_p1 corte_p99 max_cruda r2_provincia
+           0.7       1.2 0.07195745  1.563787   1.77381      0.12452
+ con_precio98 con_precio98_lib2
+           34                23
+
+########## 03_Scripts/03_haz.R ##########
+Cohorte 1997 (0-5): 3851 | cohorte 1993 (0-5): 4268 | en ambas: 1273
+Ola 1993: 3250 mediciones válidas de talla, 0 pidlink repetidos
+Ola 1997: 5618 mediciones válidas de talla, 0 pidlink repetidos
+Ola 2000: 6070 mediciones válidas de talla, 0 pidlink repetidos
+
+Fuente de la fecha de nacimiento:
+
+modulo1993 modulo1997    ninguna ptrack2000 
+        82         65         65       6634 
+Con ptrack y módulo 1997: 5144, de ellos > 3 meses de diferencia: 488 | con ptrack y módulo 2000: 6166, > 3 meses: 297 | marcados como inconsistentes: 642
+Regla: se usa la fecha del ptrack (una sola fuente para las tres olas); los inconsistentes se marcan (fecha_inconsistente) para una robustez que los excluye.
+
+-- HAZ por ola (niños de las dos cohortes con talla y edad) --
+  ola mediciones sin_haz fuera_6 haz_valido anthroplus haz_media   haz_de
+ 1993       3217       1      99       3117        551 -1.689968 1.607627
+ 1997       5611       0      69       5542       2988 -1.773667 1.393477
+ 2000       6070       0      20       6050       4937 -1.764583 1.115990
+ medidos_1998
+            0
+          445
+            0
+
+-- Niños con HAZ válido en las dos olas: cruce del corte de 60 meses --
+                  tramo    n cruzan ambos_lt60 ambos_ge60
+ cohorte_1997_1997a2000 2880   1410        900        570
+ cohorte_1993_1993a1997 2616   1762        375        479
+
+Salto del HAZ en 60 meses (54-66 m, n = 1699): 0.149 (EE 0.120, p = 0.215)
+
+-- HAZ medio por mes de edad (54-65; última fila del csv = salto estimado) --
+ mes   n haz_media         ee
+  54 131 -1.688015 0.11872841
+  55 141 -2.152340 0.08695750
+  56 127 -1.751417 0.10499902
+  57 130 -1.882615 0.09848104
+  58 122 -1.803934 0.12184279
+  59 133 -1.811128 0.09491189
+  60 148 -1.692027 0.09860448
+  61 172 -1.659070 0.09438680
+  62 146 -1.793767 0.09330038
+  63 162 -1.855802 0.10173613
+  64 154 -1.837662 0.09982966
+  65 133 -1.879398 0.12514238
+
+########## 03_Scripts/04_x1997.R ##########
+Línea South Sumatra rural = 37,911 | en el PDF (p. 23): South Sumatra 24,587 23,083 40,381 37,911 84,141 78,994 | coincide: TRUE
+Línea West Sumatra rural = 32,811 | en el PDF (p. 23): West Sumatra 24,949 22,567 36,275 32,811 87,377 79,035 | coincide: TRUE
+Línea West Nusa Tenggara urbano = 38,909 | en el PDF (p. 23): West Nusa Tenggara 26,286 27,072 38,909 40,072 85,282 87,832 | coincide: TRUE
+Niños: 3851 | con madre en el hogar y educación válida: 3702
+Hogares con gasto: 7587 | gasto per cápita mediano: Rp 81711/mes
+Comunidades en bk1: 313 | con sequía en 1997: 16 | con incendio en 1997: 22 | con alguno: 35
+Niños con comunidad IFLS en 1997: 3369 | pobres (entre los que tienen gasto): 23.3 % | comprador neto: 69.9 %
+
+########## 03_Scripts/05_muestra.R ##########
+Comunidades con algún hogar entrevistado en 1998: 96
+
+-- Flujo de la muestra principal --
+                                           paso ninos comunidades perdidos
+         1. Miembro del hogar en 1997, 0-5 años  3851         312       NA
+         2. Hogar en una comunidad IFLS en 1997  3369         312      482
+ 3. Comunidad con precio en 1997 y 2000 (dosis)  3162         296      207
+                        4. Talla y edad en 1997  2699         294      463
+             5. HAZ válido en 1997 (|HAZ| <= 6)  2645         294       54
+                        6. Talla y edad en 2000  2481         293      164
+      7. HAZ válido en 2000 (muestra principal)  2472         293        9
+                                               motivo_perdida
+                                                            —
+ hogar fuera de las comunidades IFLS (sin precio comunitario)
+                     comunidad sin precio válido en algún año
+    sin evaluación de talla en 1997 o sin fecha de nacimiento
+                                      HAZ fuera de ±6 en 1997
+     no medido en 2000 (salió del hogar, murió o no se midió)
+                                      HAZ fuera de ±6 en 2000
+
+-- Controles de 1997: % imputado en la muestra principal --
+            control pct_imputado supera_20pct
+           edad_m97   0.00000000        FALSE
+              mujer   0.00000000        FALSE
+          tam_hogar   0.04045307        FALSE
+             urbano   0.00000000        FALSE
+ madre_mas_primaria   3.84304207        FALSE
+             ln_gpc   0.08090615        FALSE
+              pobre   0.08090615        FALSE
+     comprador_neto   0.08090615        FALSE
+    productor_arroz   0.08090615        FALSE
+       electricidad   0.08090615        FALSE
+       agua_tuberia   1.01132686        FALSE
+        via_asfalto   0.00000000        FALSE
+   electricidad_com   0.00000000        FALSE
+   agua_tuberia_com   0.00000000        FALSE
+
+Anticipación (muestra principal): niños medidos en 1998 = 67; en comunidades con precio de 1997 levantado en 1998 = 200 niños / 34 comunidades (libro 2: 144 / 23); comunidades con algún hogar en 1998 = 658 niños / 88 comunidades
+Prueba principal de anticipación (sin las comunidades con precio de 1998 ni los niños medidos en 1998): 2225 niños, 258 comunidades
+Fechas de nacimiento inconsistentes (> 3 meses) en la muestra principal: 207 | |ΔHAZ| > 3: 109 (4.4 %)
+
+-- Descriptivas de la muestra principal --
+                          variable    n       media        de        p10
+ dosis (comunidades de la muestra)  293  0.75345317 0.3173959  0.3850256
+                     dosis (niños) 2472  0.73594058 0.3093772  0.4000000
+                              dhaz 2472  0.02940534 1.3150123 -1.4390000
+                             haz97 2472 -1.76557039 1.5212669 -3.5000000
+                             haz00 2472 -1.73616505 1.0754612 -3.0300000
+    mediana    p90
+  0.7000000  1.200
+  0.6666667  1.200
+  0.1100000  1.200
+ -1.8600000  0.080
+ -1.8000000 -0.421
+
+-- ΔHAZ por tercil de la dosis (niños; descriptivo, sin controles) --
+ tercil_dosis ninos dosis_media  dhaz_media pct_dhaz_mayor_3
+            1   824   0.4341322  0.10496359         3.640777
+            2   824   0.6798650  0.04138350         4.247573
+            3   824   1.0938246 -0.05813107         5.339806
+
+-- Flujo de la cohorte placebo --
+                                   paso ninos comunidades_1997 perdidos
+ 1. Miembro del hogar en 1993, 0-5 años  4268              310       NA
+                  2. HAZ válido en 1993  3117              302     1151
+                  3. HAZ válido en 1997  2616              300      501
+    4. Comunidad IFLS en 1997 con dosis  2296              285      320
+Placebo: 2296 niños en 285 comunidades de 1997; con dosis de su comunidad de 1993: 2290; misma comunidad en 1993 y 1997: 2284; también en la muestra principal: 684
+ΔHAZ 1993→1997 en la placebo: media -0.052 (DE 1.444)
+
+########## 03_Scripts/06_principal.R ##########
+Muestra: 2472 niños, 293 comunidades (conglomerados >= 30: TRUE), 13 provincias
+The variables 'falta_pobreTRUE', 'falta_comprador_netoTRUE' and
+'falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+The variables 'falta_pobreTRUE', 'falta_comprador_netoTRUE' and
+'falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+The variables 'falta_pobreTRUE', 'falta_comprador_netoTRUE' and
+'falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+
+-- Escalera de especificaciones (β por +100 % de alza) --
+                     modelo       beta        ee     ic_inf      ic_sup
+             (1) solo dosis -0.2523131 0.1194391 -0.4873838 -0.01724247
+       (2) + controles 1997 -0.2456126 0.1179558 -0.4777640 -0.01346127
+      (3) + EF de provincia -0.3213184 0.1161033 -0.5498238 -0.09281300
+ (4) + ln P1997 (principal) -0.3203617 0.1425399 -0.6008975 -0.03982595
+           p    n comunidades
+ 0.035493784 2472         293
+ 0.038190754 2472         293
+ 0.006009201 2472         293
+ 0.025353009 2472         293
+Cambio de β al agregar EF de provincia: (2) -0.246 -> (3) -0.321 (diferencia -0.076)
+
+-- Magnitud de la columna (4) (aproximación: β × DE media de la talla de referencia OMS en 2000) --
+                    medida      valor
+       beta_HAZ_por_100pct -0.3203617
+        beta_cm_por_100pct -1.6141999
+  DE_ref_OMS_cm_2000_media  5.0386793
+  efecto_dosis_mediana_HAZ -0.2135745
+   efecto_dosis_mediana_cm -1.0761333
+  efecto_p90_menos_p10_HAZ -0.2562894
+   efecto_p90_menos_p10_cm -1.2913599
+        beta_sobre_DE_dhaz -0.2436188
+ beta_sobre_HAZ_medio_1997  0.1814494
+                 dosis_p10  0.4000000
+             dosis_mediana  0.6666667
+                 dosis_p90  1.2000000
+The variables 'falta_pobreTRUE', 'falta_comprador_netoTRUE' and
+'falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+The variables 'post:falta_pobreTRUE', 'post:falta_comprador_netoTRUE' and
+'post:falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+The variables 'post:falta_pobreTRUE', 'post:falta_comprador_netoTRUE' and
+'post:falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+
+-- Equivalencia diferencias/panel --
+                              modelo       beta        ee     ic_inf
+ diferencias, corrección por defecto -0.3203617 0.1425399 -0.6008975
+       panel, corrección por defecto -0.3203617 0.1422483 -0.6003236
+     diferencias, ssc(K.adj = FALSE) -0.3203617 0.1415849 -0.5990179
+           panel, ssc(K.adj = FALSE) -0.3203617 0.1415849 -0.5990179
+      ic_sup          p    n comunidades
+ -0.03982595 0.02535301 2472         293
+ -0.04039979 0.02505686 4944         293
+ -0.04170551 0.02438977 2472         293
+ -0.04170551 0.02438977 4944         293
+β idéntico (|dif| = 3.16e-15). Con la misma corrección, |dif EE| = 3.89e-16. Con la corrección por defecto los EE difieren (0.1425 vs 0.1422) porque el ajuste (n-1)/(n-K) cuenta K distinto: el panel tiene 2n observaciones y absorbe los EF de niño.
+The variables 'post:falta_pobreTRUE', 'post:falta_comprador_netoTRUE' and
+'post:falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+
+-- Benchmarks frente a la principal --
+                                                modelo        beta         ee
+      (a) ingenuo: HAZ 2000, tercio alto - tercio bajo  0.04555962 0.08413839
+ (a) escalado por la diferencia de dosis entre tercios  0.06622874 0.12230961
+          (b) panel EF niño + año, sin provincia × año -0.22016897 0.13348176
+                            (4) + ln P1997 (principal) -0.32036171 0.14253987
+     ic_inf      ic_sup          p    n comunidades
+ -0.1203838  0.21150303 0.58879507 1608         195
+         NA          NA         NA 1608         195
+ -0.4828773  0.04253935 0.10013468 4944         293
+ -0.6008975 -0.03982595 0.02535301 2472         293
+Diferencia de dosis media entre el tercio alto y el bajo: 0.688. El benchmark (b) equivale a la columna (2) más ln P1997, sin efectos fijos de provincia: es el diseño típico de la literatura y el contraste directo con la principal.
+The variables 'falta_pobreTRUE', 'falta_comprador_netoTRUE' and
+'falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+Diagnóstico, dosis i_mediana_todos: β = -0.322 (EE 0.149, p = 0.032), n = 2472
+The variables 'falta_pobreTRUE', 'falta_comprador_netoTRUE' and
+'falta_productor_arrozTRUE' have been removed because of collinearity (see
+$collin.var).
+Diagnóstico, dosis ii_por_fuente_comun: β = -0.381 (EE 0.153, p = 0.013), n = 2472
+
+########## 03_Scripts/07_supuestos.R ##########
+Referencia, columna (4): β = -0.320 (EE 0.143), n = 2472
+
+-- Placebo, β_post y triple diferencia (dosis por +100 %) --
+                                                variante    beta_pre    ee_pre
+    principal: placebo sin los niños de las dos cohortes -0.01058404 0.1271453
+ robustez: placebo con los 684 niños de las dos cohortes -0.08476557 0.1395961
+  robustez: placebo con la dosis de su comunidad de 1993 -0.01821610 0.1271442
+     p_pre  beta_post   ee_post     p_post triple_dif ee_triple   p_triple
+ 0.9337147 -0.3238912 0.1411646 0.02247342 -0.3133072 0.1726148 0.07053622
+ 0.5441751 -0.3238912 0.1410822 0.02239553 -0.2391256 0.1980835 0.22833030
+ 0.8861745 -0.3238912 0.1411655 0.02247422 -0.3056751 0.1727626 0.07787789
+ n_pre n_post comunidades
+  1612   2472         294
+  2296   2472         294
+  1606   2472         294
+Placebo solo (1993→1997, edad, sexo, ln P1997 y EF de provincia): β = -0.011 (EE 0.127, p = 0.934), n = 1612
+
+-- Sensibilidad de Rambachan y Roth (IC 95 % de β_post por M̄) --
+ Mbar     ic_inf       ic_sup                                 metodo
+  0.0 -0.6019632 -0.042391778 HonestDiD, magnitudes relativas (C-LF)
+  0.1 -0.6076155 -0.042391778 HonestDiD, magnitudes relativas (C-LF)
+  0.2 -0.6132677 -0.036739541 HonestDiD, magnitudes relativas (C-LF)
+  0.3 -0.6189200 -0.036739541 HonestDiD, magnitudes relativas (C-LF)
+  0.4 -0.6245722 -0.031087304 HonestDiD, magnitudes relativas (C-LF)
+  0.5 -0.6302244 -0.025435067 HonestDiD, magnitudes relativas (C-LF)
+  0.6 -0.6358767 -0.019782830 HonestDiD, magnitudes relativas (C-LF)
+  0.7 -0.6471811 -0.014130593 HonestDiD, magnitudes relativas (C-LF)
+  0.8 -0.6584856 -0.002826119 HonestDiD, magnitudes relativas (C-LF)
+  0.9 -0.6697901  0.008478356 HonestDiD, magnitudes relativas (C-LF)
+  1.0 -0.6810946  0.019782830 HonestDiD, magnitudes relativas (C-LF)
+  1.1 -0.6980513  0.031087304 HonestDiD, magnitudes relativas (C-LF)
+  1.2 -0.7150080  0.042391778 HonestDiD, magnitudes relativas (C-LF)
+  1.3 -0.7319647  0.059348489 HonestDiD, magnitudes relativas (C-LF)
+  1.4 -0.7545736  0.076305200 HonestDiD, magnitudes relativas (C-LF)
+  1.5 -0.7715304  0.093261911 HonestDiD, magnitudes relativas (C-LF)
+  1.6 -0.7884871  0.110218622 HonestDiD, magnitudes relativas (C-LF)
+  1.7 -0.8110960  0.127175333 HonestDiD, magnitudes relativas (C-LF)
+  1.8 -0.8280527  0.144132044 HonestDiD, magnitudes relativas (C-LF)
+  1.9 -0.8506617  0.161088755 HonestDiD, magnitudes relativas (C-LF)
+  2.0 -0.8676184  0.178045466 HonestDiD, magnitudes relativas (C-LF)
+M̄ de quiebre (primer M̄ de la grilla de 0,05 en que el IC incluye 0): 0.85
+Insumos: b_1993 = 0.011 (EE 0.127), b_2000 = -0.324 (EE 0.141). Con M̄ = 1 se permite que la violación post sea tan grande como la tendencia previa estimada.
+
+-- Balance: característica de 1997 sobre la dosis (EF de provincia) --
+             prueba         coef         ee            p       media         de
+           edad_m97 -1.258459604 1.29066658 3.303444e-01 39.32626277 20.6654866
+              mujer -0.012282373 0.03328978 7.124299e-01  0.49231392  0.5000421
+          tam_hogar  0.259985903 0.21546349 2.285492e-01  5.78033981  2.0662563
+             urbano  0.224760683 0.10626884 3.527521e-02  0.42394822  0.4942823
+ madre_mas_primaria  0.019527424 0.05921748 7.418194e-01  0.34101942  0.4741478
+             ln_gpc  0.065498362 0.09047047 4.696607e-01 11.12655283  0.7787601
+              pobre  0.015682660 0.04135067 7.047704e-01  0.23179612  0.4220649
+     comprador_neto -0.007927525 0.05299233 8.811854e-01  0.70024272  0.4582443
+    productor_arroz  0.057505750 0.03384751 9.039077e-02  0.19660194  0.3975092
+       electricidad  0.030514774 0.04334722 4.820177e-01  0.83050162  0.3752674
+       agua_tuberia  0.060607490 0.06073765 3.191749e-01  0.21318770  0.4096420
+        via_asfalto  0.128432670 0.10089120 2.040370e-01  0.72006472  0.4490580
+   electricidad_com  0.023579647 0.02233172 2.918951e-01  0.96561489  0.1822532
+   agua_tuberia_com  0.271874513 0.10254262 8.455248e-03  0.48867314  0.4999728
+              haz97  0.323264525 0.14438728 2.591747e-02 -1.76557039  1.5212669
+  sequia_incendio97  0.025362280 0.07973742 7.506573e-01  0.11610032  0.3204100
+           sequia97 -0.043951013 0.04603167 3.404689e-01  0.06067961  0.2387900
+         incendio97  0.050114204 0.06908402 4.687818e-01  0.06796117  0.2517302
+           ln_p1997 -0.630512559 0.14262853 1.389191e-05  7.10306937  0.3452609
+F conjunta (dosis sobre 17 características de 1997, EF de provincia, agrupado): F = 1.973, p = 0.013
+
+-- Desgaste según la dosis (MCO lineal de probabilidad, por +100 %) --
+                                               prueba termino          coef
+       en la muestra final (paso 7 | paso 3) | sin EF   dosis -8.567981e-02
+ en la muestra final (paso 7 | paso 3) | EF provincia   dosis -3.261331e-02
+                   talla y edad 1997 (4 | 3) | sin EF   dosis -9.434052e-02
+             talla y edad 1997 (4 | 3) | EF provincia   dosis -4.391929e-02
+                     HAZ válido 1997 (5 | 4) | sin EF   dosis -2.414843e-03
+               HAZ válido 1997 (5 | 4) | EF provincia   dosis  2.259509e-03
+                   talla y edad 2000 (6 | 5) | sin EF   dosis  9.419834e-05
+             talla y edad 2000 (6 | 5) | EF provincia   dosis  1.131749e-03
+                     HAZ válido 2000 (7 | 6) | sin EF   dosis  3.325756e-03
+               HAZ válido 2000 (7 | 6) | EF provincia   dosis  6.569429e-03
+          ee           p    n comunidades      tasa
+ 0.036847332 0.020736001 3162         296 0.7817837
+ 0.032310184 0.313618807 3162         296 0.7817837
+ 0.035028981 0.007481573 3162         296 0.8535737
+ 0.031035454 0.158084294 3162         296 0.8535737
+ 0.007055322 0.732391196 2699         294 0.9799926
+ 0.007231828 0.754928743 2699         294 0.9799926
+ 0.020555312 0.996346685 2645         294 0.9379962
+ 0.020197642 0.955353142 2645         294 0.9379962
+ 0.002533398 0.190292849 2481         293 0.9963724
+ 0.003330712 0.049509571 2481         293 0.9963724
+
+-- Anticipación --
+                                                                                    prueba
+                                                             columna (4), muestra completa
+ principal: sin comunidades con precio de 1998 (cualquier fuente) ni niños medidos en 1998
+                    variante: sin comunidades con libro 2 en 1998 ni niños medidos en 1998
+   variante: sin comunidades con algún hogar entrevistado en 1998 ni niños medidos en 1998
+                                                        solo sin los niños medidos en 1998
+ termino       coef        ee           p    n comunidades
+   dosis -0.3203617 0.1425399 0.025353009 2472         293
+   dosis -0.3844253 0.1639779 0.019821025 2225         258
+   dosis -0.4015301 0.1564964 0.010839747 2278         269
+   dosis -0.3930611 0.1922140 0.042153710 1795         204
+   dosis -0.3971906 0.1432571 0.005922889 2405         290
+
+-- Linealidad: terciles dentro de provincia frente a lo implicado por β lineal --
+                                    prueba   termino         coef         ee
+ tercil 2 frente a 1 (dentro de provincia) tercil::2  0.007536759 0.06479725
+ tercil 3 frente a 1 (dentro de provincia) tercil::3 -0.086769681 0.08211229
+         p    n comunidades implicado_lineal dosis_media_tercil dosis_media_t1
+ 0.9074845 2472         293       -0.0845441          0.7328747      0.4689727
+ 0.2915130 2472         293       -0.1949336          1.0774526      0.4689727
+
+Kabupaten en la muestra: 143; comunidades con sequía o incendio en 1997: 34
+Con EF de kabupaten solo identifican las comunidades que comparten kabupaten: 73 kabupaten con >= 2 comunidades (223 comunidades); 70 comunidades están solas en su kabupaten
+
+-- Choques simultáneos --
+                                        prueba termino        coef        ee
+                                   columna (4)   dosis -0.32036171 0.1425399
+               (4) + sequía o incendio en 1997   dosis -0.31782641 0.1396364
+          (4) + sequía y incendio por separado   dosis -0.32169837 0.1388210
+ (4) con EF de kabupaten en lugar de provincia   dosis -0.07595732 0.3020006
+          p    n comunidades
+ 0.02535301 2472         293
+ 0.02356400 2472         293
+ 0.02117558 2472         293
+ 0.80159439 2471         293
+
+-- Derrames y migración --
+                                                        prueba       termino
+                (4) en comunidades con vecinas en el kabupaten         dosis
+                (4) + dosis media de las vecinas: dosis propia         dosis
+               (4) + dosis media de las vecinas: dosis vecinas dosis_vecinas
+ Pr(vive en 2000 fuera de su comunidad de 1997) sobre la dosis         dosis
+        coef         ee          p    n comunidades       tasa
+ -0.25040285 0.21547660 0.24644738 1804         223         NA
+ -0.03063676 0.23623955 0.89693298 1804         223         NA
+ -0.44793005 0.21065137 0.03457357 1804         223         NA
+  0.04171721 0.03015271 0.16755882 2472         293 0.08859223
+
+########## 03_Scripts/08_robustez.R ##########
+
+-- Robustez de la columna (4) (β por +100 %) --
+                                                variante       beta        ee
+                                           principal (4) -0.3203617 0.1425399
+                                    dosis sin winsorizar -0.3369972 0.1539016
+ dosis solo con precios en kg (ln P1997 de la principal) -0.4118105 0.1633203
+         construcción (i): mediana de todos los reportes -0.3219411 0.1491088
+                     construcción (ii): por fuente común -0.3812791 0.1525391
+                                          sin |ΔHAZ| > 3 -0.1539269 0.1009772
+     con pesos de la evaluación de salud 2000 (pw00usxa) -0.4805310 0.1720136
+                         con el HAZ de 1997 como control -0.2099361 0.0908194
+     sin fechas de nacimiento inconsistentes (> 3 meses) -0.2632162 0.1462573
+          EE agrupados por kabupaten (143 conglomerados) -0.3203617 0.1635498
+           p    n comunidades
+ 0.025353009 2472         293
+ 0.029337674 2472         293
+ 0.012337375 2083         240
+ 0.031656534 2472         293
+ 0.012984003 2472         293
+ 0.128497792 2363         293
+ 0.005557719 2472         293
+ 0.021497007 2472         293
+ 0.072947106 2265         292
+ 0.052095261 2472         293
+
+-- Inferencia con 13 provincias --
+                                   metodo       beta        ee        t
+       EE agrupados por provincia, t(G-1) -0.3203617 0.2347334 -1.36479
+ wild cluster bootstrap WCR (Webb, 9.999) -0.3203617 0.2347334 -1.36479
+         p conglomerados replicas
+ 0.1973633            13       NA
+ 0.3419342            13     9999
+
+-- Heterogeneidad preregistrada (G1 = grupo con el atributo; Holm m = 6) --
+             hipotesis              moderador interaccion    ee_int     p_int
+           H1_edad_0a2                 menor3 -0.18488130 0.1966425 0.3478972
+              H2_mujer                  mujer  0.17997459 0.1828401 0.3257691
+              H3_pobre              pobre_mod  0.16333292 0.2527988 0.5187230
+             H4_urbano             urbano_mod -0.04116939 0.2399177 0.8638724
+ H5_madre_mas_primaria madre_mas_primaria_mod -0.01271703 0.2461808 0.9588371
+     H6_comprador_neto     comprador_neto_mod -0.09367614 0.1950765 0.6314433
+    beta_G0     ee_G0    beta_G1     ee_G1    n n_G1 comunidades p_holm
+ -0.2435623 0.1116827 -0.4284436 0.2272693 2472 1072         293      1
+ -0.4088076 0.1624133 -0.2288330 0.1750927 2472 1217         293      1
+ -0.3559162 0.1469170 -0.1925833 0.2560433 2470  573         293      1
+ -0.2956895 0.2069179 -0.3368589 0.1686049 2472 1048         293      1
+ -0.3350590 0.1744288 -0.3477760 0.2148197 2377  843         293      1
+ -0.2529496 0.1931446 -0.3466257 0.1563661 2470 1731         293      1
+ distinta_de_cero_holm
+                 FALSE
+                 FALSE
+                 FALSE
+                 FALSE
+                 FALSE
+                 FALSE
+
+########## 03_Scripts/09_figuras.R ##########
+Figuras guardadas: 16 archivos
+
+########## 03_Scripts/10_diagnosticos.R ##########
+
+-- Bracketing: β por +100 % de alza (IC 95 %, EE agrupado por comunidad) --
+                                    modelo       coef        ee     ic_inf
+          DiD / efectos fijos: columna (4) -0.3203617 0.1425399 -0.6008975
+ dependencia del rezago: (4) + HAZ de 1997 -0.2099361 0.0908194 -0.3886797
+      ic_sup          p    n
+ -0.03982595 0.02535301 2472
+ -0.03119248 0.02149701 2472
+Bajo cualquiera de los dos supuestos, el efecto queda entre -0.320 y -0.210 (estimaciones puntuales); unión de los IC: [-0.601; -0.031]
+
+Método en 1997: acostado 722, de pie 1750, sin dato 0 | < 24 meses: 687 (de ellos acostados: 652)
+
+-- Balance del HAZ inicial sobre la dosis (EF de provincia) --
+                             modelo       coef        ee       ic_inf
+          HAZ 1997, toda la muestra  0.3232645 0.1443873  0.039092834
+               HAZ 1997, < 24 meses  0.7548433 0.3141348  0.136179258
+              HAZ 1997, >= 24 meses  0.1517166 0.1342721 -0.112562477
+  diferencia (interacción): menor24  0.5542838 0.3173202 -0.070240820
+        HAZ 1997, medidos acostados  0.6325585 0.3190435  0.004239137
+           HAZ 1997, medidos de pie  0.2089651 0.1391020 -0.064820416
+ diferencia (interacción): acostado  0.3146821 0.3279892 -0.330840370
+           placebo: HAZ 1993, todos -0.1240500 0.1544237 -0.428010179
+     placebo: HAZ 1993, sin los 684 -0.3020735 0.1564927 -0.610120363
+     placebo: HAZ 1997, sin los 684 -0.3209573 0.1221605 -0.561423085
+       ic_sup           p    n
+  0.607436217 0.025917470 2472
+  1.373507339 0.016988007  687
+  0.415995618 0.259450569 1785
+  1.178808387 0.081729525 2472
+  1.260877912 0.048485720  722
+  0.482750568 0.134129932 1750
+  0.960204637 0.338136698 2472
+  0.179910080 0.422467438 2296
+  0.005973398 0.054579401 1612
+ -0.080491454 0.009078083 1612
+
+-- Características con p < 0,10 en el balance (DE de la dosis = 0.309; estandarizado = DE de la variable por 1 DE de dosis) --
+           prueba      coef       ee        p     media       de estandarizado
+         ln_p1997 -0.630513 0.142629 0.000014  7.103069 0.345261   -0.56498236
+ agua_tuberia_com  0.271875 0.102543 0.008455  0.488673 0.499973    0.16823296
+            haz97  0.323265 0.144387 0.025917 -1.765570 1.521267    0.06574180
+           urbano  0.224761 0.106269 0.035275  0.423948 0.494282    0.14068070
+  productor_arroz  0.057506 0.033848 0.090391  0.196602 0.397509    0.04475634
+ falla_5pct
+       TRUE
+       TRUE
+       TRUE
+       TRUE
+      FALSE
+
+-- Kabupaten: descomposición de la varianza de la dosis y potencia --
+                                      medida       valor
+                                 comunidades 293.0000000
+                                   kabupaten 143.0000000
+           kabupaten_con_2_o_mas_comunidades  73.0000000
+                        comunidades_en_ellos 223.0000000
+      kabupaten_con_2_o_mas_y_dosis_distinta  72.0000000
+           comunidades_solas_en_su_kabupaten  70.0000000
+                    pct_var_entre_provincias  12.4072804
+ pct_var_entre_kabupaten_dentro_de_provincia  54.4449383
+                 pct_var_dentro_de_kabupaten  33.1477813
+                        ee_beta_EF_provincia   0.1425400
+                        ee_beta_EF_kabupaten   0.3020010
+                      MDE_80pct_EF_provincia   0.3991120
+                      MDE_80pct_EF_kabupaten   0.8456028
+Con EF de kabupaten, el MDE (80 % de potencia, α = 5 %) es 0.85 HAZ por +100 %, 2.6 veces |β| = 0.320.
+
+Vecinas: 223 comunidades con al menos una vecina; vecinas por comunidad: media 2.91, mediana 2, máx 9
+
+-- Reportes de precio por comunidad-año (construcción principal: calidad media, posyandu + tiendas y mercados) --
+ anio comunidades    media mediana min max pct_1_reporte    pct_2 pct_3_o_mas
+ 1997         293 4.000000       4   1   7      3.754266 12.28669    83.95904
+ 2000         293 4.273038       5   1   7      2.047782 15.35836    82.59386
+
+########## 03_Scripts/11_exposicion.R ##########
+Hogares de la muestra: 2019 | gasto <= 0 o faltante: 2 | E1 > 1: 0 | E2 > 1: 0 | E1 NA final: 2 | E2 NA final: 2
+E1 en la muestra: p99 = 0.478, máximo = 0.808 -> winsorización en p99: FALSE
+
+-- E1: participación del arroz comprado en el gasto mensual del hogar, 1997 (niños de la muestra principal) --
+             medida        valor
+              ninos 2.472000e+03
+       ninos_con_E1 2.470000e+03
+              media 1.113808e-01
+                 de 1.159990e-01
+                p10 0.000000e+00
+                p25 0.000000e+00
+            mediana 8.792313e-02
+                p75 1.719478e-01
+                p90 2.659804e-01
+        pct_E1_cero 2.910931e+01
+           E2_media 2.920281e-02
+    pct_E2_positiva 1.967611e+01
+ pct_comprador_neto 7.008097e+01
+
+-- Correlación de E1 con características del hogar (niños) --
+        variable correlacion_con_E1
+           pobre          0.2612001
+          urbano         -0.1435107
+     ln_gasto_pc         -0.3411556
+ productor_arroz         -0.3926826
+              E2         -0.3290958
+  comprador_neto          0.6154577
+Varianza de E1 dentro de las comunidades: 69.1 % (entre comunidades 30.9 %; 2470 niños, 293 comunidades)
+1993: filas con ks01 distinto del ítem (compras combinadas, cualquier alimento): 2883
+
+1993: hogares con consumo: 7151 | con compra de arroz combinada con otros alimentos (E1 = NA): 31 | gasto pc mediano: Rp 43685
+Línea 1993 South Sumatra rural = 23,083 | en el PDF: South Sumatra 24,587 23,083 40,381 37,911 84,141 78,994 | coincide: TRUE
+Línea 1993 West Sumatra rural = 22,567 | en el PDF: West Sumatra 24,949 22,567 36,275 32,811 87,377 79,035 | coincide: TRUE
+Línea 1993 West Nusa Tenggara urbano = 26,286 | en el PDF: West Nusa Tenggara 26,286 27,072 38,909 40,072 85,282 87,832 | coincide: TRUE
+Zona en bukksc1 (sc05, 1 = urbano, 2 = rural):
+
+FALSE  TRUE 
+ 3950  3780 
+Placebo (sin los 684): 1612 niños | con E1 de 1993: 1602 | E1_93 media 0.117, mediana 0.087, % cero 31.2 | pobres 1993: 33.6 %
+
+########## 03_Scripts/12_interaccion_exposicion.R ##########
+Muestra: 2472 niños; con E1: 2470 (sin E1: 2); media de E1 = 0.1114 (centrado de e1c)
+
+-- Interacción dosis × E1 (por +100 % de alza y +10 pp de E1) y comprador neto --
+                                         modelo   termino        coef
+                   (a) columna (4) + dosis × E1 dosis:e1c -0.03155674
+      (b) (a) + dosis × pobre, urbano, ln gasto dosis:e1c -0.05292305
+ (c) (b) con EF de comunidad [prueba principal] dosis:e1c -0.11105210
+                          (a) dosis en E1 media     dosis -0.31991523
+       (b) dosis en E1 media (moderadores en 0)     dosis -0.60265108
+                            comprador neto: (a)  dosis:cn -0.09367614
+                            comprador neto: (b)  dosis:cn -0.08848048
+                            comprador neto: (c)  dosis:cn -0.24843759
+              placebo 1993→1997: análogo de (b) dosis:e1c  0.14019150
+              placebo 1993→1997: análogo de (c) dosis:e1c  0.17317788
+                (c) + HAZ de 1997 (acotamiento) dosis:e1c -0.03522268
+                             (c) sin |ΔHAZ| > 3 dosis:e1c -0.11318633
+         ee          p    n comunidades    mde_80
+ 0.07401077 0.67014486 2470         293 0.2072302
+ 0.07155139 0.46010610 2470         293 0.2003439
+ 0.06913256 0.10931295 2460         283 0.1935712
+ 0.14336835 0.02641219 2470         293 0.4014314
+ 1.93952600 0.75623456 2470         293 5.4306728
+ 0.19507652 0.63144329 2470         293 0.5462143
+ 0.19929171 0.65738970 2470         293 0.5580168
+ 0.21848909 0.25647390 2460         283 0.6117694
+ 0.08485472 0.09962386 1602         282 0.2375932
+ 0.11787727 0.14300451 1581         261 0.3300564
+ 0.05981440 0.55642243 2460         283 0.1674803
+ 0.06050256 0.06241266 2351         283 0.1694072
+PRUEBA PRINCIPAL (c): dosis × E1 = -0.111 (EE 0.069, p = 0.109), n = 2460 | placebo (c): 0.173 (EE 0.118, p = 0.143), MDE 80 % = 0.330
+
+-- Efecto de +100 % de alza (columna 4) por grupo de exposición --
+             modelo termino       coef        ee          p    n comunidades
+             E1 = 0   dosis -0.3314465 0.2166339 0.12746374  719         220
+   E1 > 0, tercil 1   dosis -0.5822451 0.2633004 0.02810163  584         209
+   E1 > 0, tercil 2   dosis -0.3228820 0.2496190 0.19736065  584         197
+   E1 > 0, tercil 3   dosis -0.2823857 0.3324768 0.39685269  583         176
+ comprador neto: sí   dosis -0.2861430 0.1771387 0.10735478 1731         282
+ comprador neto: no   dosis -0.3410268 0.2103357 0.10636943  739         222
+    E1_media       E1_min     E1_max
+ 0.000000000 0.0000000000 0.00000000
+ 0.057870925 0.0003153413 0.09548359
+ 0.134766354 0.0956905096 0.18035040
+ 0.278920116 0.1803503951 0.80801344
+ 0.158018638           NA         NA
+ 0.002138479           NA         NA
+
+E1: p25 = 0.000, p75 = 0.172 (en unidades de e1c: -1.11 y 0.61); DE OMS media = 5.039 cm
+
+-- Efecto de +100 % de alza según la exposición del hogar --
+      medida        HAZ        ee         cm
+       b_p25 -0.2564629 0.1574720 -1.2922343
+       b_p75 -0.3474629 0.1595662 -1.7507541
+    b_brecha -0.0910000 0.1230310 -0.4585198
+    c_brecha -0.1909516 0.1188719 -0.9621438
+ c_p25_nivel -0.1917183        NA -0.9660070
+ c_p75_nivel -0.3826699        NA -1.9281508
+                                                nota
+       (b), E1 en p25, otros moderadores en su media
+                                      (b), E1 en p75
+                                      (b), p75 − p25
+                 (c), p75 − p25, dentro de comunidad
+ nivel de (b) en E1 media + gradiente de (c); sin EE
+                                           ídem, p75
+
+-- Balance de la exposición (HAZ inicial) --
+                                                       modelo   termino
+                           HAZ 1997 sobre E1, EF de comunidad       e1c
+ HAZ 1997 sobre E1 + pobre, urbano, ln gasto, EF de comunidad       e1c
+                   HAZ 1997 sobre dosis × E1 (análogo de (c)) dosis:e1c
+       coef         ee            p    n comunidades
+ -0.1049792 0.02649038 9.387619e-05 2460         283
+ -0.0857350 0.02887871 3.246497e-03 2460         283
+  0.1063523 0.09323704 2.549770e-01 2460         283
+
+########## 03_Scripts/13_figuras_finales.R ##########
+
+-- F10: ΔHAZ medio por quintil de la dosis, neto de provincia --
+                                    cohorte quintil         x            y
+ Cambio 1993-1997 (placebo, antes del alza)       1 0.3363453  0.103691258
+ Cambio 1993-1997 (placebo, antes del alza)       2 0.5890359  0.244029529
+ Cambio 1993-1997 (placebo, antes del alza)       3 0.7139425  0.108764524
+ Cambio 1993-1997 (placebo, antes del alza)       4 0.8571423  0.133408724
+ Cambio 1993-1997 (placebo, antes del alza)       5 1.1643423  0.090858384
+        Cambio 1997-2000 (después del alza)       1 0.3567816  0.199263396
+        Cambio 1997-2000 (después del alza)       2 0.5832885  0.015801819
+        Cambio 1997-2000 (después del alza)       3 0.7154541 -0.003432946
+        Cambio 1997-2000 (después del alza)       4 0.8615698  0.075586829
+        Cambio 1997-2000 (después del alza)       5 1.1636855 -0.140508703
+         ee           lo         hi    n   g
+ 0.06531011 -0.024867908 0.23225042 1612 282
+ 0.07136427  0.103553103 0.38450596 1612 282
+ 0.08556397 -0.059663188 0.27719224 1612 282
+ 0.06383930  0.007744752 0.25907270 1612 282
+ 0.06729619 -0.041610272 0.22332704 1612 282
+ 0.06765509  0.066109956 0.33241684 2472 293
+ 0.05720970 -0.096793808 0.12839745 2472 293
+ 0.05264585 -0.107046365 0.10018047 2472 293
+ 0.05302427 -0.028771374 0.17994503 2472 293
+ 0.07699640 -0.292046970 0.01102956 2472 293
+Figuras finales: F1_dosis.png, F10_quintiles_dosis.png, F2_escalera.png, F3_placebo_triple.png, F4_sensibilidad.png, F5_balance.png, F6_robustez.png, F7_exposicion_grupos.png, F8_interaccion_exposicion.png, F9_heterogeneidad.png 
+
+########## 03_Scripts/14_opk.R ##########
+Hogares en 2000 con el módulo: 10259 | compraron arroz subsidiado: 3403 | a una entidad del gobierno: 3198
+
+-- Cobertura del arroz subsidiado (OPK) en 2000 sobre la dosis (MCO lineal de probabilidad, por +100 %) --
+                                             modelo         coef         ee
+       Compró arroz subsidiado (cualquier vendedor) -0.006791493 0.06342576
+         Ídem, con pobre, urbano y ln gasto de 1997  0.003310185 0.06171872
+ Compró arroz subsidiado a una entidad del gobierno  0.010955068 0.06219941
+         p    n comunidades     media
+ 0.9148008 2472         293 0.4207120
+ 0.9572639 2472         293 0.4207120
+ 0.8603153 2472         293 0.3972492
+
+########## 03_Scripts/16_otros_bienes.R ##########
+Reportes válidos por bien, año y unidad:
+               unidad
+                  kg litro
+  aceite 1997    453   440
+  aceite 2000    486   425
+  azucar 1997   1423    11
+  azucar 2000   1507     0
+  kerosene 1997    0  1274
+  kerosene 2000    0  1483
+
+-- Factores de conversión a la unidad base (precio base / precio otra unidad) --
+   bien   factor n_com_anio
+ aceite 1.000000        213
+ azucar 1.267857          4
+
+Comunidades de la muestra con índice: 292 de 293 (niños: 2456) | correlación dosis-índice: total 0.152, dentro de provincia 0.219
+
+-- Cambio de precio 1997→2000 de otros bienes (mismas reglas que el arroz) --
+     bien comunidades p1997_mediana p2000_mediana cambio_mediana cambio_media
+   aceite         303          2400          3500      0.4347826    0.5633689
+   azucar         310          1600          3400      1.1250000    1.0799568
+ kerosene         308           400           500      0.2922201    0.3632161
+   factor n_com_anio
+ 1.000000        213
+ 1.267857          4
+       NA         NA
+Índice (comunidades de la muestra): media 0.673, mediana 0.639 | dosis del arroz en esas comunidades: media 0.754
+
+-- ¿Arroz o crisis local? (por +100 % de cambio de precio; EE agrupados por comunidad) --
+                                   modelo   termino        coef        ee
+                     (4) muestra completa     dosis -0.32036171 0.1425399
+               (4) comunidades con índice     dosis -0.32114874 0.1424373
+       (a) (4) + cambio del índice: arroz     dosis -0.31744101 0.1444370
+      (a) (4) + cambio del índice: índice    indice -0.04929062 0.1245722
+ (b) precio relativo del arroz como dosis dosis_rel -0.17736919 0.1128399
+         (c) cambio del índice como dosis    indice -0.08621317 0.1257568
+          p    n comunidades
+ 0.02535301 2472         293
+ 0.02489762 2456         292
+ 0.02875232 2456         292
+ 0.69263175 2456         292
+ 0.11706835 2456         292
+ 0.49353966 2456         292
+
+-- Benchmark en la escala de β --
+                                       modelo termino       coef        ee
+ HAZ 2000 sobre la dosis, sin controles ni EF   dosis 0.03770266 0.1010414
+         p    n comunidades
+ 0.7093144 2472         293
+
+Fin: 2026-12-02 09:26:52 

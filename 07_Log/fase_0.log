@@ -1,0 +1,59 @@
+Corrida completa: 2026-11-30 21:56:33 | R 4 6.1 
+
+########## 03_Scripts/01_inventario.R ##########
+== 1. Inventario de 01_Datos/01_Crudos ==
+IFLS1  Community Data               53 .dta |   53 archivos
+IFLS1  Documentation                 0 .dta |   85 archivos
+IFLS1  Household Data              109 .dta |  109 archivos
+IFLS2  Community Data               69 .dta |   69 archivos
+IFLS2  Documentation                 0 .dta |   64 archivos
+IFLS2  Household Data              128 .dta |  128 archivos
+IFLS3  Community Data               91 .dta |   91 archivos
+IFLS3  Community Documentation       0 .dta |   23 archivos
+IFLS3  Household Data              139 .dta |  139 archivos
+IFLS3  Household Documentation       0 .dta |   32 archivos
+IFLS4  Community Data              119 .dta |  119 archivos
+IFLS4  Community Documentation       0 .dta |   47 archivos
+IFLS4  Household Data              171 .dta |  171 archivos
+IFLS4  Household Documentation       0 .dta |   45 archivos
+IFLS5  Community Data              150 .dta |  150 archivos
+IFLS5  Documentation                 5 .dta |  163 archivos
+IFLS5  Household Data              152 .dta |  152 archivos
+Otros en 01_Datos:  
+
+== 2. Recursos/ ==
+semana-4-clust-boot.R         292 líneas
+semana-6.R                    142 líneas
+semana 5 - RCT - Copy.R       255 líneas
+semana10 - Copy.R             140 líneas
+semana11 - Copy (1).R         252 líneas
+semana2_R.R                    95 líneas
+semana7 - Copy.R              407 líneas
+semana9do - Copy.do           260 líneas
+
+== 3. Módulos y variables previstos ==
+IFLS3/ptrack     69 vars | previstas: pidlink, hhid97, pid97, hhid93, pid93, member93, member97, member00, age_93, age_97, sex, bth_day, bthmonth, bth_year, pw00usxa, pwt00la
+IFLS3/htrack     63 vars | previstas: hhid00, hhid97, hhid93, commid93, commid97, commid00, result97, result00
+IFLS3/bus2_1     36 vars | previstas: hhid00, pid00, pidlink, us04, us04x, us05, us17bmtb
+IFLS3/bus1_1     39 vars | previstas: hhid00, pid00, pidlink, us02day, us02mth, us02yr, us17day (FALTA), us17mth (FALTA), us17yr (FALTA)
+IFLS2/bus_1      43 vars | previstas: hhid97, pid97, pidlink, us04, us04x, us05, us17day, us17mth, us17yr
+IFLS2/bk_ar1     46 vars | previstas: hhid97, pid97, pidlink, ar01a, ar02b, ar07, ar10, ar11, ar16
+IFLS2/bk_sc      15 vars | previstas: hhid97, sc01, sc02, sc03, sc05, mover97
+IFLS2/bk_cov     42 vars | previstas: hhid97, ivwmth1, ivwyr1
+IFLS2/b1_ks1      7 vars | previstas: hhid97, ks1type, ks02, ks03
+IFLS2/b1_ks2      5 vars | previstas: hhid97, ks2type, ks06
+IFLS2/b1_ks3      7 vars | previstas: hhid97, ks3type, ks08, ks09 (FALTA)
+IFLS2/b2_kr      27 vars | previstas: hhid97, kr03, kr13, kr20
+IFLS1/bukcca2    35 vars | previstas: hhid93, pid93, pidlink, person, ca09day, ca09mth, ca09yr, ca10, ca11
+IFLS1/bukksc1    55 vars | previstas: hhid93, commid93, sc01, sc02, sc05
+IFLS2/pos_h      10 vars | previstas: fcode, htype, h01, h01x, h02
+IFLS2/pos       108 vars | previstas: fcode, commid97 (FALTA)
+IFLS2/bk2_hpj    14 vars | previstas: commid97, hpj1type, hpj3type, hpj5, hpj6, hpj7, hpj8
+IFLS2/bk2       219 vars | previstas: commid97
+IFLS2/bk1       277 vars | previstas: commid97
+IFLS2/bk1_e2      9 vars | previstas: commid97, e2type
+IFLS3/pos_h      10 vars | previstas: fcode (FALTA), commid00, htype, h01, h01x, h02
+IFLS3/bk2_hpj    28 vars | previstas: commid00, hpj1type (FALTA), hpj3type, hpj5, hpj13, hpj21
+IFLS3/bk2       213 vars | previstas: commid00
+
+Fin: 2026-11-30 21:56:34 
