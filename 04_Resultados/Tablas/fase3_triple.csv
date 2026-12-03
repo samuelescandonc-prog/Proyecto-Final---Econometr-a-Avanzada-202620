@@ -1,0 +1,4 @@
+"variante","beta_pre","ee_pre","p_pre","beta_post","ee_post","p_post","triple_dif","ee_triple","p_triple","n_pre","n_post","comunidades"
+"principal: placebo sin los niños de las dos cohortes",-0.010584,0.127145,0.933715,-0.323891,0.141165,0.022473,-0.313307,0.172615,0.070536,1612,2472,294
+"robustez: placebo con los 684 niños de las dos cohortes",-0.084766,0.139596,0.544175,-0.323891,0.141082,0.022396,-0.239126,0.198084,0.22833,2296,2472,294
+"robustez: placebo con la dosis de su comunidad de 1993",-0.018216,0.127144,0.886174,-0.323891,0.141165,0.022474,-0.305675,0.172763,0.077878,1606,2472,294

@@ -1,0 +1,5 @@
+"prueba","termino","coef","ee","p","n","comunidades","tasa"
+"(4) en comunidades con vecinas en el kabupaten","dosis",-0.250403,0.215477,0.246447,1804,223,NA
+"(4) + dosis media de las vecinas: dosis propia","dosis",-0.030637,0.23624,0.896933,1804,223,NA
+"(4) + dosis media de las vecinas: dosis vecinas","dosis_vecinas",-0.44793,0.210651,0.034574,1804,223,NA
+"Pr(vive en 2000 fuera de su comunidad de 1997) sobre la dosis","dosis",0.041717,0.030153,0.167559,2472,293,0.088592

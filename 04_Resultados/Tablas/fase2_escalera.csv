@@ -1,0 +1,17 @@
+"modelo","beta","ee","ic_inf","ic_sup","p","n","comunidades"
+"(1) solo dosis",-0.252313,0.119439,-0.487384,-0.017242,0.035494,2472,293
+"(2) + controles 1997",-0.245613,0.117956,-0.477764,-0.013461,0.038191,2472,293
+"(3) + EF de provincia",-0.321318,0.116103,-0.549824,-0.092813,0.006009,2472,293
+"(4) + ln P1997 (principal)",-0.320362,0.14254,-0.600897,-0.039826,0.025353,2472,293
+"magnitud_beta_HAZ_por_100pct",-0.320362,NA,NA,NA,NA,NA,NA
+"magnitud_beta_cm_por_100pct",-1.6142,NA,NA,NA,NA,NA,NA
+"magnitud_DE_ref_OMS_cm_2000_media",5.038679,NA,NA,NA,NA,NA,NA
+"magnitud_efecto_dosis_mediana_HAZ",-0.213574,NA,NA,NA,NA,NA,NA
+"magnitud_efecto_dosis_mediana_cm",-1.076133,NA,NA,NA,NA,NA,NA
+"magnitud_efecto_p90_menos_p10_HAZ",-0.256289,NA,NA,NA,NA,NA,NA
+"magnitud_efecto_p90_menos_p10_cm",-1.29136,NA,NA,NA,NA,NA,NA
+"magnitud_beta_sobre_DE_dhaz",-0.243619,NA,NA,NA,NA,NA,NA
+"magnitud_beta_sobre_HAZ_medio_1997",0.181449,NA,NA,NA,NA,NA,NA
+"magnitud_dosis_p10",0.4,NA,NA,NA,NA,NA,NA
+"magnitud_dosis_mediana",0.666667,NA,NA,NA,NA,NA,NA
+"magnitud_dosis_p90",1.2,NA,NA,NA,NA,NA,NA

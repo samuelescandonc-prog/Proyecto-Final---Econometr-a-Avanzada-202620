@@ -1,0 +1,5 @@
+"modelo","beta","ee","ic_inf","ic_sup","p","n","comunidades"
+"(a) ingenuo: HAZ 2000, tercio alto - tercio bajo",0.04556,0.084138,-0.120384,0.211503,0.588795,1608,195
+"(a) escalado por la diferencia de dosis entre tercios",0.066229,0.12231,NA,NA,NA,1608,195
+"(b) panel EF niño + año, sin provincia × año",-0.220169,0.133482,-0.482877,0.042539,0.100135,4944,293
+"(4) + ln P1997 (principal)",-0.320362,0.14254,-0.600897,-0.039826,0.025353,2472,293

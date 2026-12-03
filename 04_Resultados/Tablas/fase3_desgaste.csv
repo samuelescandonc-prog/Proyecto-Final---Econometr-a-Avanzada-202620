@@ -1,0 +1,11 @@
+"prueba","termino","coef","ee","p","n","comunidades","tasa"
+"en la muestra final (paso 7 | paso 3) | sin EF","dosis",-0.08568,0.036847,0.020736,3162,296,0.781784
+"en la muestra final (paso 7 | paso 3) | EF provincia","dosis",-0.032613,0.03231,0.313619,3162,296,0.781784
+"talla y edad 1997 (4 | 3) | sin EF","dosis",-0.094341,0.035029,0.007482,3162,296,0.853574
+"talla y edad 1997 (4 | 3) | EF provincia","dosis",-0.043919,0.031035,0.158084,3162,296,0.853574
+"HAZ válido 1997 (5 | 4) | sin EF","dosis",-0.002415,0.007055,0.732391,2699,294,0.979993
+"HAZ válido 1997 (5 | 4) | EF provincia","dosis",0.00226,0.007232,0.754929,2699,294,0.979993
+"talla y edad 2000 (6 | 5) | sin EF","dosis",9.4e-05,0.020555,0.996347,2645,294,0.937996
+"talla y edad 2000 (6 | 5) | EF provincia","dosis",0.001132,0.020198,0.955353,2645,294,0.937996
+"HAZ válido 2000 (7 | 6) | sin EF","dosis",0.003326,0.002533,0.190293,2481,293,0.996372
+"HAZ válido 2000 (7 | 6) | EF provincia","dosis",0.006569,0.003331,0.04951,2481,293,0.996372

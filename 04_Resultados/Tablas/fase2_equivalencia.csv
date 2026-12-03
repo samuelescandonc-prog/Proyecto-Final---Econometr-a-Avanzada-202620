@@ -1,0 +1,5 @@
+"modelo","beta","ee","ic_inf","ic_sup","p","n","comunidades"
+"diferencias, corrección por defecto",-0.320362,0.14254,-0.600897,-0.039826,0.025353,2472,293
+"panel, corrección por defecto",-0.320362,0.142248,-0.600324,-0.0404,0.025057,4944,293
+"diferencias, ssc(K.adj = FALSE)",-0.320362,0.141585,-0.599018,-0.041706,0.02439,2472,293
+"panel, ssc(K.adj = FALSE)",-0.320362,0.141585,-0.599018,-0.041706,0.02439,4944,293

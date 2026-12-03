@@ -1,0 +1,14 @@
+"medida","valor"
+"comunidades",293
+"kabupaten",143
+"kabupaten_con_2_o_mas_comunidades",73
+"comunidades_en_ellos",223
+"kabupaten_con_2_o_mas_y_dosis_distinta",72
+"comunidades_solas_en_su_kabupaten",70
+"pct_var_entre_provincias",12.40728
+"pct_var_entre_kabupaten_dentro_de_provincia",54.444938
+"pct_var_dentro_de_kabupaten",33.147781
+"ee_beta_EF_provincia",0.14254
+"ee_beta_EF_kabupaten",0.302001
+"MDE_80pct_EF_provincia",0.399112
+"MDE_80pct_EF_kabupaten",0.845603

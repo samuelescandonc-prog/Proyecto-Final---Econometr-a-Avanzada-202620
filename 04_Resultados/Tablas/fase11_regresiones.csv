@@ -1,0 +1,7 @@
+"modelo","termino","coef","ee","p","n","comunidades"
+"(4) muestra completa","dosis",-0.320362,0.14254,0.025353,2472,293
+"(4) comunidades con índice","dosis",-0.321149,0.142437,0.024898,2456,292
+"(a) (4) + cambio del índice: arroz","dosis",-0.317441,0.144437,0.028752,2456,292
+"(a) (4) + cambio del índice: índice","indice",-0.049291,0.124572,0.692632,2456,292
+"(b) precio relativo del arroz como dosis","dosis_rel",-0.177369,0.11284,0.117068,2456,292
+"(c) cambio del índice como dosis","indice",-0.086213,0.125757,0.49354,2456,292

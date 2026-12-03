@@ -1,0 +1,4 @@
+"modelo","termino","coef","ee","p","n","comunidades"
+"HAZ 1997 sobre E1, EF de comunidad","e1c",-0.104979,0.02649,9.4e-05,2460,283
+"HAZ 1997 sobre E1 + pobre, urbano, ln gasto, EF de comunidad","e1c",-0.085735,0.028879,0.003246,2460,283
+"HAZ 1997 sobre dosis × E1 (análogo de (c))","dosis:e1c",0.106352,0.093237,0.254977,2460,283

@@ -1,0 +1,11 @@
+"variante","beta","ee","p","n","comunidades"
+"principal (4)",-0.320362,0.14254,0.025353,2472,293
+"dosis sin winsorizar",-0.336997,0.153902,0.029338,2472,293
+"dosis solo con precios en kg (ln P1997 de la principal)",-0.41181,0.16332,0.012337,2083,240
+"construcción (i): mediana de todos los reportes",-0.321941,0.149109,0.031657,2472,293
+"construcción (ii): por fuente común",-0.381279,0.152539,0.012984,2472,293
+"sin |ΔHAZ| > 3",-0.153927,0.100977,0.128498,2363,293
+"con pesos de la evaluación de salud 2000 (pw00usxa)",-0.480531,0.172014,0.005558,2472,293
+"con el HAZ de 1997 como control",-0.209936,0.090819,0.021497,2472,293
+"sin fechas de nacimiento inconsistentes (> 3 meses)",-0.263216,0.146257,0.072947,2265,292
+"EE agrupados por kabupaten (143 conglomerados)",-0.320362,0.16355,0.052095,2472,293
